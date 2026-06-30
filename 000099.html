@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Security Demo</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#000;
+    color:#00ff66;
+    font-family:Consolas, monospace;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    overflow:hidden;
+}
+
+#lock,#success{
+    width:90%;
+    max-width:420px;
+    border:2px solid #00ff66;
+    box-shadow:0 0 20px #00ff66;
+    padding:25px;
+    text-align:center;
+    background:#050505;
+}
+
+h1{
+    color:red;
+    margin-bottom:15px;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin-top:15px;
+    background:#111;
+    color:#0f0;
+    border:1px solid #00ff66;
+    text-align:center;
+}
+
+button{
+    width:100%;
+    margin-top:15px;
+    padding:12px;
+    background:#00ff66;
+    color:#000;
+    border:none;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+#msg{
+    color:red;
+    margin-top:10px;
+}
+
+#success{
+    display:none;
+}
+</style>
+</head>
+
+<body>
+
+<div id="lock">
+<h1>⚠ SECURITY DEMO ⚠</h1>
+
+<p>Ini hanya simulasi tampilan untuk demonstrasi.</p>
+
+<p>Masukkan PIN untuk membuka:</p>
+
+<input type="password" id="pin" placeholder="PIN">
+
+<button onclick="unlock()">UNLOCK</button>
+
+<p id="msg"></p>
+
+</div>
+
+<div id="success">
+
+<h1 style="color:#00ff66;">✔ BERHASIL</h1>
+
+<h2>Halo 👋</h2>
+
+<p>Perangkat Anda telah berhasil dibuka oleh <b>Rifkiy</b>.</p>
+
+<p style="margin-top:15px;">
+Awas aja lu gw lock lagi.
+</p>
+
+</div>
+
+<script>
+function unlock(){
+    const pin=document.getElementById("pin").value;
+
+    if(pin==="123"){
+        document.getElementById("lock").style.display="none";
+        document.getElementById("success").style.display="block";
+    }else{
+        document.getElementById("msg").innerHTML="❌ PIN salah tolol!";
+    }
+}
+</script>
+
+</body>
+</html>
